@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, My Love</title>
+<meta name="claude:search" content="A romantic New Year surprise with a love note, a photo memory calendar, a midnight countdown, a love quiz and a cake with a wish. Soft blush, cream, red and gold design made for phones.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app">
+<div class="fx" id="hearts" aria-hidden="true"></div>
+<div class="fx top" id="confetti" aria-hidden="true"></div>
+<button id="back" aria-label="Go back" hidden>‹</button>
+<div id="veil" aria-hidden="true">♥</div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+
+<section class="screen" data-title="Hello">
+  <div id="sealed">
+    <p class="script kicker">something for you…</p>
+    <button id="envelope" aria-label="Open your letter"><span class="flap"></span><span class="paper">♥</span><span class="pocket"></span><span class="seal">♥</span></button>
+    <p class="hint">tap the seal</p>
+  </div>
+  <div id="letter" hidden>
+    <div class="bigheart" aria-hidden="true">♥</div>
+    <h1 tabindex="-1">Happy New Year, <span class="script" id="loveName">my love</span></h1>
+    <div class="card lined">
+      <div class="tools"><button id="editBtn" aria-label="Edit the note">✎</button><button id="exportBtn" aria-label="Save a gift copy" hidden>⤓</button></div>
+      <p id="note"></p>
+      <div id="noteEdit" hidden><label for="noteText">Your love note</label><textarea id="noteText" rows="7" maxlength="1200"></textarea></div>
+      <p class="script" style="font-size:1.8rem;margin:.4em 0 0" id="sign"></p>
+    </div>
+    <p class="small" id="exportMsg" role="status"></p>
+    <button class="orb" data-go="1" aria-label="Begin"><i aria-hidden="true">♥</i><small aria-hidden="true">touch my heart</small></button>
+  </div>
+</section>
+
+<section class="screen" data-title="2026" hidden>
+  <h2 tabindex="-1" id="secret">Our <span class="script">2026</span></h2>
+  <button class="link" id="done">author mode is on · tap to hide the controls</button>
+  <progress id="mProg" max="12" value="1" aria-label="Month progress"></progress>
+  <p class="small" id="mCount" aria-live="polite"></p>
+  <div class="card" id="monthCard">
+    <div class="monthbar"><button id="prevM" aria-label="Previous month">‹</button><h3 id="mName"></h3><button id="nextM" aria-label="Next month">›</button></div>
+    <div id="mGrid"></div>
+    <p class="small" id="mSpecial"></p>
+    <div class="frame" id="frame"></div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="row tight"><button class="link" id="pick">＋ add a photo</button><button class="link" id="remove" hidden>remove</button></div>
+    <p class="small" id="photoMsg" role="status"></p>
+    <p id="capShow"></p>
+    <label for="cap">A memory from this month</label>
+    <textarea id="cap" rows="2" maxlength="240" placeholder="The day we…"></textarea>
+  </div>
+  <div class="dots" id="mDots"></div>
+  <button class="orb" data-go="2" aria-label="Continue"><i aria-hidden="true">♥</i><small aria-hidden="true">there's more</small></button>
+</section>
+
+<section class="screen" data-title="Midnight" hidden>
+  <div id="waiting">
+    <h2 tabindex="-1">Counting down to <span class="script">us, again</span></h2>
+    <div class="clock" aria-hidden="true"><div><b id="cd">0</b><small>days</small></div><div><b id="ch">00</b><small>hours</small></div><div><b id="cm">00</b><small>minutes</small></div><div><b id="cs">00</b><small>seconds</small></div></div>
+    <p class="sr" id="cdText"></p>
+    <div class="card"><p id="waitMsg" style="font:italic 1.3rem var(--serif);margin:0"></p></div>
+  </div>
+  <div id="arrived" hidden>
+    <div class="bigheart" aria-hidden="true">🎆</div>
+    <h2 tabindex="-1">Happy <span class="script">New Year!</span></h2>
+    <div class="card"><p style="font:italic 1.3rem var(--serif);margin:0">It's here, my love. A whole new year, and I want to spend it with you.</p></div>
+  </div>
+  <p class="hint" id="lock">🔒 the rest opens at midnight</p>
+  <button class="orb" id="past" data-go="3" aria-label="Continue"><i aria-hidden="true">♥</i><small aria-hidden="true">come with me</small></button>
+</section>
+
+<section class="screen" data-title="2027" hidden>
+  <h2 tabindex="-1">Hello, <span class="script">2027</span> 🎉</h2>
+  <p>Twelve fresh months, and two dates already wearing hearts.</p>
+  <div class="year" id="year"></div>
+  <button class="orb" data-go="4" aria-label="Continue"><i aria-hidden="true">♥</i><small aria-hidden="true">one more thing</small></button>
+</section>
+
+<section class="screen" data-title="Quiz" hidden>
+  <h2 tabindex="-1">The <span class="script">love quiz</span></h2>
+  <progress id="qProg" max="10" value="1" aria-label="Quiz progress"></progress>
+  <p class="small" id="qCount" aria-live="polite"></p>
+  <div class="card" id="qCard"></div>
+  <div class="row" id="qNav"><button class="round" id="qBack" aria-label="Previous question">‹</button><button class="round primary" id="qNext" aria-label="Next question">♥</button></div>
+  <div id="qDone" hidden><button class="link" id="qAgain">play again</button><button class="orb" data-go="5" aria-label="Continue"><i aria-hidden="true">♥</i><small aria-hidden="true">keep going</small></button></div>
+</section>
+
+<section class="screen" data-title="Cake" hidden>
+  <h2 tabindex="-1">A little cake <span class="script">for us</span></h2>
+  <button id="cutBtn" aria-label="Cut the cake"><span id="cakeBox"></span></button>
+  <p id="cakeMsg" role="status">Close your eyes, make a wish… then tap the cake 🔪</p>
+  
+  <form class="card" id="wishForm" novalidate>
+    <label for="wish">Your New Year wish</label>
+    <textarea id="wish" rows="3" maxlength="300" placeholder="In 2027, I wish…" aria-describedby="wishErr"></textarea>
+    <p class="error" id="wishErr" role="alert"></p>
+    <button class="primary">Send it to the stars ✨</button>
+  </form>
+  <div class="card" id="ending" hidden>
+    <div class="bigheart" aria-hidden="true">♥</div>
+    <h2 tabindex="-1">Happy New Year, <span class="script">my love!</span></h2>
+    <p>Your wish:</p><p id="wishShow" style="font:italic 1.35rem var(--serif);overflow-wrap:anywhere"></p>
+    <p id="closing"></p>
+    <div class="row"><button class="link" id="again">more sparkles</button><button class="link" data-go="0">read it all again</button></div>
+  </div>
+  
+</section>
+</main>
+</div>
+<script type="application/json" id="gift">{}</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
